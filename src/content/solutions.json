@@ -1,0 +1,98 @@
+{
+  "hero": {
+    "eyebrow": "Our Solutions",
+    "headline": "Enterprise AI built for real operations",
+    "subhead": "Three focused capabilities — each designed to eliminate bottlenecks, reduce manual effort, and give your teams the intelligence they need to move faster."
+  },
+  "solutions": [
+    {
+      "id": "sol-1",
+      "slug": "ai-agents",
+      "tag": "AI Agents",
+      "headline": "Autonomous agents that work around the clock",
+      "description": "Deploy intelligent agents that handle customer queries, perform data lookup, and make decisions across your enterprise systems — without human intervention. Our agents integrate natively with ERP and CRM platforms, so they operate where your data already lives.",
+      "benefits": [
+        {
+          "id": "b1-1",
+          "text": "24/7 availability with no downtime or shift gaps"
+        },
+        {
+          "id": "b1-2",
+          "text": "Native integration with ERP and CRM systems"
+        },
+        {
+          "id": "b1-3",
+          "text": "Handles complex multi-step decision workflows"
+        },
+        {
+          "id": "b1-4",
+          "text": "Escalates edge cases to human agents seamlessly"
+        }
+      ],
+      "useCases": "Customer service automation, internal helpdesk, procurement queries, compliance checks",
+      "stat": "80%",
+      "statLabel": "reduction in response time"
+    },
+    {
+      "id": "sol-2",
+      "slug": "document-processing",
+      "tag": "Intelligent Document Processing",
+      "headline": "Extract, classify, and act on document data instantly",
+      "description": "Our ML-powered document processing engine reads invoices, contracts, forms, and reports — extracting structured data with high accuracy and routing it directly into your downstream systems. Eliminate manual data entry and the errors that come with it.",
+      "benefits": [
+        {
+          "id": "b2-1",
+          "text": "90% reduction in manual data entry effort"
+        },
+        {
+          "id": "b2-2",
+          "text": "Handles invoices, contracts, forms, and reports"
+        },
+        {
+          "id": "b2-3",
+          "text": "ML classification with continuous accuracy improvement"
+        },
+        {
+          "id": "b2-4",
+          "text": "Direct integration into ERP, DMS, and approval systems"
+        }
+      ],
+      "useCases": "Invoice processing, contract review, onboarding forms, regulatory filings",
+      "stat": "90%",
+      "statLabel": "reduction in manual data entry"
+    },
+    {
+      "id": "sol-3",
+      "slug": "workflow-automation",
+      "tag": "Workflow Automation",
+      "headline": "Connect siloed systems and automate end-to-end flows",
+      "description": "Mentrelis bridges disconnected platforms and automates multi-step approval and processing workflows across finance, HR, and legal operations. Replace fragile manual handoffs with reliable, auditable automation that scales with your organisation.",
+      "benefits": [
+        {
+          "id": "b3-1",
+          "text": "Connects disparate systems without custom dev work"
+        },
+        {
+          "id": "b3-2",
+          "text": "Automates multi-step approvals and routing logic"
+        },
+        {
+          "id": "b3-3",
+          "text": "Full audit trail for compliance and governance"
+        },
+        {
+          "id": "b3-4",
+          "text": "Scales across finance, HR, and legal operations"
+        }
+      ],
+      "useCases": "Purchase order approvals, employee onboarding, contract lifecycle, audit reporting",
+      "stat": "3×",
+      "statLabel": "faster process cycle times"
+    }
+  ],
+  "cta": {
+    "headline": "Ready to see it in action?",
+    "subhead": "Talk to our team about which solution fits your operations best.",
+    "buttonLabel": "Request a Demo"
+  }
+}

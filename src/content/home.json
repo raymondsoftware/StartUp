@@ -1,0 +1,94 @@
+{
+  "hero": {
+    "eyebrow": "Enterprise AI Platform",
+    "headline": "Intelligent Automation for the Modern Enterprise",
+    "subhead": "Mentrelis deploys AI agents, processes documents at scale, and automates complex workflows — so your teams focus on what matters.",
+    "ctaPrimary": "Request a Demo",
+    "ctaSecondary": "See How It Works"
+  },
+  "trust": {
+    "label": "Trusted by enterprise teams across industries"
+  },
+  "capabilities": {
+    "eyebrow": "What Mentrelis Does",
+    "headline": "Three capabilities. One intelligent platform.",
+    "agents": {
+      "title": "AI Agents",
+      "description": "Deploy autonomous agents that reason, plan, and act across your enterprise systems. From data retrieval to multi-step decision workflows, Mentrelis agents operate with precision — 24/7, at scale.",
+      "tag": "Autonomous · Adaptive · Always On"
+    },
+    "documents": {
+      "title": "Intelligent Document Processing",
+      "description": "Extract, classify, and act on information from any document type — contracts, invoices, reports — with accuracy that rivals your best analysts.",
+      "tag": "Extract · Classify · Route"
+    },
+    "workflows": {
+      "title": "Workflow Automation",
+      "description": "Connect your systems and automate end-to-end processes without brittle scripts. Mentrelis orchestrates complex, conditional workflows that adapt as your business evolves.",
+      "tag": "Orchestrate · Adapt · Scale"
+    }
+  },
+  "howItWorks": {
+    "eyebrow": "How It Works",
+    "headline": "From integration to automation in three steps",
+    "steps": [
+      {
+        "id": "step-1",
+        "number": "01",
+        "title": "Connect your systems",
+        "description": "Integrate with your existing data sources, APIs, and enterprise tools through secure, pre-built connectors."
+      },
+      {
+        "id": "step-2",
+        "number": "02",
+        "title": "Deploy intelligent agents",
+        "description": "Configure and launch AI agents tailored to your specific processes, compliance requirements, and business logic."
+      },
+      {
+        "id": "step-3",
+        "number": "03",
+        "title": "Automate and scale",
+        "description": "Watch workflows execute autonomously, with full observability and control as you scale across the enterprise."
+      }
+    ]
+  },
+  "stats": {
+    "eyebrow": "Results That Matter",
+    "headline": "Built for enterprise outcomes",
+    "disclaimer": "Figures are illustrative benchmarks based on typical enterprise deployments. Actual results vary by use case.",
+    "items": [
+      {
+        "id": "stat-1",
+        "value": "10×",
+        "label": "Faster document processing"
+      },
+      {
+        "id": "stat-2",
+        "value": "85%",
+        "label": "Reduction in manual tasks"
+      },
+      {
+        "id": "stat-3",
+        "value": "500+",
+        "label": "Workflows automated"
+      },
+      {
+        "id": "stat-4",
+        "value": "99.9%",
+        "label": "Uptime SLA"
+      }
+    ],
+    "testimonial": {
+      "quote": "Mentrelis transformed how we handle document-heavy processes. What used to take days now happens in minutes — with greater accuracy than our manual review.",
+      "author": "Chief Operations Officer",
+      "company": "Fortune 500 Financial Services Firm",
+      "disclaimer": "Placeholder testimonial — to be replaced with verified customer quote before publication."
+    }
+  },
+  "contact": {
+    "eyebrow": "Get Started",
+    "headline": "Ready to transform your operations?",
+    "subhead": "Tell us about your automation goals. Our team will reach out within one business day.",
+    "ctaLabel": "Send Inquiry"
+  }
+}

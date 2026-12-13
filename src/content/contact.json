@@ -1,0 +1,42 @@
+{
+  "hero": {
+    "eyebrow": "Get in Touch",
+    "headline": "Let's talk about your automation goals",
+    "subhead": "Whether you're exploring AI agents, document processing, or end-to-end workflow automation — our team is ready to help you find the right fit."
+  },
+  "form": {
+    "title": "Send us an inquiry",
+    "subtitle": "We'll get back to you within one business day.",
+    "ctaLabel": "Send Inquiry"
+  },
+  "details": {
+    "email": "hello@mentrelis.com",
+    "responseTime": "Response within 1 business day",
+    "availability": "Monday – Friday, 9 AM – 6 PM (GMT+8)"
+  },
+  "faq": {
+    "headline": "Common questions",
+    "items": [
+      {
+        "id": "faq-1",
+        "question": "How quickly can Mentrelis be deployed?",
+        "answer": "Most enterprise deployments are live within 4–8 weeks, depending on integration complexity and the number of workflows being automated."
+      },
+      {
+        "id": "faq-2",
+        "question": "Does Mentrelis integrate with our existing tools?",
+        "answer": "Yes. Mentrelis connects to major enterprise platforms including ERP, CRM, document management systems, and custom APIs through secure pre-built connectors."
+      },
+      {
+        "id": "faq-3",
+        "question": "Is our data secure?",
+        "answer": "Absolutely. Mentrelis is built with enterprise-grade security — data is encrypted in transit and at rest, and we support on-premise and private cloud deployments."
+      },
+      {
+        "id": "faq-4",
+        "question": "What industries do you serve?",
+        "answer": "We work across financial services, healthcare, legal, logistics, and professional services — any industry with document-heavy or process-intensive operations."
+      }
+    ]
+  }
+}
