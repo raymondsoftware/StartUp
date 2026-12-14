@@ -6,6 +6,7 @@ import HomepageSameAsJsonLd from '@/components/HomepageSameAsJsonLd';
 import Footer from '@/layouts/parts/Footer';
 import Header from '@/layouts/parts/Header';
 import Website from '@/layouts/Website';
+import { siteMeta } from '@/lib/site-meta';
 
 /**
  * Root layout component that wraps all pages with consistent header and footer.
@@ -24,8 +25,8 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <Website>
       <Helmet>
-        <title>Mentrelis — Enterprise AI Agents & Automation</title>
-        <meta name="description" content="Mentrelis deploys AI agents, intelligent document processing, and workflow automation for enterprise teams. Transform operations with precision AI." />
+        <title>{siteMeta.title}</title>
+        <meta name="description" content={siteMeta.description} />
       </Helmet>
       <HomepageSameAsJsonLd />
       <ScrollRestoration />

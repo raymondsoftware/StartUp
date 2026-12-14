@@ -1,9 +1,7 @@
-import { useState, type FormEvent } from 'react';
 import { Helmet } from '@dr.pogodin/react-helmet';
 import { motion } from 'motion/react';
+import ContactForm from '@/components/ContactForm';
 import { contact } from '@/content';
-
-type FormStatus = 'idle' | 'sending' | 'success' | 'error';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
@@ -14,169 +12,6 @@ const stagger = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.1 } },
 };
-
-function InquiryForm() {
-  const [status, setStatus] = useState<FormStatus>('idle');
-  const [errorMsg, setErrorMsg] = useState('');
-
-  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const form = e.currentTarget;
-    const formData = new FormData(form);
-    if (formData.get('_gotcha')) return;
-
-    const name = String(formData.get('name') ?? '').trim();
-    const email = String(formData.get('email') ?? '').trim();
-    const company = String(formData.get('company') ?? '').trim();
-    const interest = String(formData.get('interest') ?? '');
-    const message = String(formData.get('message') ?? '').trim();
-
-    const endpoint = import.meta.env.VITE_CONTACT_ENDPOINT;
-    if (!endpoint) {
-      setStatus('error');
-      setErrorMsg('The contact service is not configured for this local preview. Please email hello@mentrelis.com.');
-      return;
-    }
-
-    setStatus('sending');
-    setErrorMsg('');
-
-    try {
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          conversation: {
-            messages_attributes: [{ body: message || 'New contact form submission' }],
-            data: {
-              __gd_contact_form_title: 'Mentrelis Contact Page Inquiry',
-              'Company': company,
-              'Area of Interest': interest,
-            },
-          },
-          user: { email, name },
-        }),
-      });
-      const json = await res.json();
-      if (json.success) {
-        setStatus('success');
-        form.reset();
-      } else {
-        throw new Error(json.error || 'Something went wrong.');
-      }
-    } catch (err) {
-      setStatus('error');
-      setErrorMsg(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
-    }
-  }
-
-  return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-      <input
-        type="text"
-        name="_gotcha"
-        tabIndex={-1}
-        autoComplete="off"
-        style={{ position: 'absolute', left: '-9999px' }}
-        aria-hidden="true"
-      />
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="c-name" className="text-sm font-medium text-[hsl(var(--foreground))]">
-            Full Name <span className="text-[hsl(var(--accent))]">*</span>
-          </label>
-          <input
-            id="c-name"
-            name="name"
-            required
-            placeholder="Jane Smith"
-            className="px-4 py-3 rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--muted))] text-sm text-[hsl(var(--foreground))] placeholder:text-[hsl(var(--muted-foreground))] focus:outline-none focus:ring-2 focus:ring-[hsl(var(--accent))] transition"
-          />
-        </div>
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="c-email" className="text-sm font-medium text-[hsl(var(--foreground))]">
-            Work Email <span className="text-[hsl(var(--accent))]">*</span>
-          </label>
-          <input
-            id="c-email"
-            name="email"
-            type="email"
-            required
-            placeholder="jane@company.com"
-            className="px-4 py-3 rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--muted))] text-sm text-[hsl(var(--foreground))] placeholder:text-[hsl(var(--muted-foreground))] focus:outline-none focus:ring-2 focus:ring-[hsl(var(--accent))] transition"
-          />
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="c-company" className="text-sm font-medium text-[hsl(var(--foreground))]">
-            Company <span className="text-[hsl(var(--accent))]">*</span>
-          </label>
-          <input
-            id="c-company"
-            name="company"
-            required
-            placeholder="Acme Corporation"
-            className="px-4 py-3 rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--muted))] text-sm text-[hsl(var(--foreground))] placeholder:text-[hsl(var(--muted-foreground))] focus:outline-none focus:ring-2 focus:ring-[hsl(var(--accent))] transition"
-          />
-        </div>
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="c-interest" className="text-sm font-medium text-[hsl(var(--foreground))]">
-            Area of Interest
-          </label>
-          <select
-            id="c-interest"
-            name="interest"
-            className="px-4 py-3 rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--muted))] text-sm text-[hsl(var(--foreground))] focus:outline-none focus:ring-2 focus:ring-[hsl(var(--accent))] transition"
-          >
-            <option value="">Select one…</option>
-            <option value="AI Agents">AI Agents</option>
-            <option value="Document Processing">Intelligent Document Processing</option>
-            <option value="Workflow Automation">Workflow Automation</option>
-            <option value="Full Platform">Full Platform</option>
-            <option value="Other">Other</option>
-          </select>
-        </div>
-      </div>
-
-      <div className="flex flex-col gap-1.5">
-        <label htmlFor="c-message" className="text-sm font-medium text-[hsl(var(--foreground))]">
-          How can we help? <span className="text-[hsl(var(--accent))]">*</span>
-        </label>
-        <textarea
-          id="c-message"
-          name="message"
-          rows={5}
-          required
-          placeholder="Tell us about your automation goals, the challenges you're facing, or the processes you'd like to transform…"
-          className="px-4 py-3 rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--muted))] text-sm text-[hsl(var(--foreground))] placeholder:text-[hsl(var(--muted-foreground))] focus:outline-none focus:ring-2 focus:ring-[hsl(var(--accent))] transition resize-none"
-        />
-      </div>
-
-      {status === 'error' && (
-        <p role="alert" className="text-sm text-red-600 bg-red-50 px-4 py-3 rounded-md border border-red-200">
-          {errorMsg}
-        </p>
-      )}
-
-      <button
-        type="submit"
-        disabled={status === 'sending'}
-        className="self-start px-8 py-3.5 rounded-md bg-[hsl(var(--primary))] text-white text-sm font-semibold hover:bg-[hsl(var(--secondary))] disabled:opacity-60 transition-colors duration-200"
-      >
-        {status === 'sending' ? 'Sending…' : contact.form.ctaLabel}
-      </button>
-
-      {status === 'success' && (
-        <p role="status" className="text-sm text-green-700 bg-green-50 px-4 py-3 rounded-md border border-green-200">
-          Thank you — we'll be in touch within one business day.
-        </p>
-      )}
-    </form>
-  );
-}
 
 export default function ContactPage() {
   return (
@@ -246,7 +81,16 @@ export default function ContactPage() {
                   </h2>
                   <p className="text-sm text-[hsl(var(--muted-foreground))]">{contact.form.subtitle}</p>
                 </div>
-                <InquiryForm />
+                <ContactForm
+                  idPrefix="c"
+                  formTitle="Mentrelis Contact Page Inquiry"
+                  ctaLabel={contact.form.ctaLabel}
+                  showInterest
+                  markRequired
+                  borderedStatus
+                  messageRows={5}
+                  messagePlaceholder="Tell us about your automation goals, the challenges you're facing, or the processes you'd like to transform…"
+                />
               </motion.div>
 
               {/* Contact details — narrower column */}

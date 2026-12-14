@@ -7,7 +7,7 @@ Website giới thiệu nền tảng AI doanh nghiệp, phát triển bằng Reac
 Khuyến nghị Node.js 22.22 trở lên.
 
 ```powershell
-cd C:\Users\THINKPAD\Documents\GitHub\StartUp
+cd D:\NAM\MentrelisHomepage
 npm install
 npm run dev
 ```
@@ -36,7 +36,9 @@ Header, menu di động, footer, logo, font và Cookie Consent được dùng xu
 | --- | --- |
 | `src/pages/` | Các trang React |
 | `src/layouts/parts/` | Header và footer |
-| `src/components/` | Các thành phần giao diện dùng chung |
+| `src/components/` | Các thành phần giao diện dùng chung (`ContactForm` dùng cho cả trang chủ và `/contact`) |
+| `src/components/home/` | Thành phần riêng của trang chủ (canvas `HeroGraphic`) |
+| `src/lib/site-meta.ts` | Tên site, title và description mặc định (giữ khớp với `index.html`) |
 | `src/content/*.json` | Nội dung website |
 | `src/styles/` | Màu sắc, font và kiểu hiển thị |
 | `public/assets/` | Logo và font |
